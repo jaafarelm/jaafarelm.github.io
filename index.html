@@ -202,9 +202,33 @@ footer .ar { font-family: var(--f-arabic); font-size: .9rem; color: var(--brass)
   .star .turn { transform-origin: 160px 160px; animation: turn 120s linear infinite; }
   @keyframes turn { to { transform: rotate(360deg); } }
 }
+
+/* Top menu: stays visible while scrolling */
+html { scroll-behavior: smooth; }
+.topnav { position: sticky; top: 0; z-index: 50; background: var(--hero-bg); border-bottom: 1px solid rgba(255, 255, 255, .08); }
+.topnav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .7rem; }
+.topnav .brand { color: var(--hero-fg); text-decoration: none; font-family: var(--f-display); font-weight: 600; font-size: 1.15rem; white-space: nowrap; }
+.topnav .links { display: flex; gap: 1.25rem; overflow-x: auto; scrollbar-width: none; }
+.topnav .links::-webkit-scrollbar { display: none; }
+.topnav .links a { color: var(--hero-muted); text-decoration: none; font-size: .88rem; white-space: nowrap; padding-block: .25rem; }
+.topnav .links a:hover { color: var(--hero-fg); }
+.topnav .links .nav-cta { color: var(--hero-brass); font-weight: 600; }
+section[id], .contact[id], header[id] { scroll-margin-top: 4rem; }
+@media (max-width: 560px) {
+  .topnav .brand { display: none; }
+  .topnav .wrap { justify-content: center; }
+  .topnav .links { gap: 1.1rem; }
+}
 </style></head><body>
 
-<header class="hero">
+<nav class="topnav" aria-label="Page sections">
+  <div class="wrap">
+    <a class="brand" href="#top">Jaafar Elmasbahy</a>
+    <div class="links"><a href="#example">Example</a><a href="#prices">Prices</a><a href="#about">About</a><a href="#contact" class="nav-cta">Contact</a></div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
   <div class="wrap">
     <div>
       <p class="eyebrow">Freelance data science · Cheltenham, UK</p>
@@ -339,18 +363,18 @@ footer .ar { font-family: var(--f-arabic); font-size: .9rem; color: var(--brass)
     </div>
   </section>
 
-  <section id="contact">
+  <section id="about">
     <div class="wrap about">
       <div>
         <div class="head" style="margin-bottom:1rem">
           <p class="eyebrow">About</p>
           <h2>Careful with numbers, plain with words</h2>
         </div>
-        <p>I'm Jaafar, a data scientist from Fez, trained in computer science there and in data science in Bristol (MSc, Merit). Since July 2026 I've worked as a data scientist at ALR Advisory, building a market-analysis and valuation product on real marketplace sales.</p>
+        <p>I'm Jaafar, a data scientist from Fez, trained in computer science there and in data science in Bristol (MSc, Merit). Since July 2026 I've worked as a data scientist at ALR Advisory.</p>
         <div class="facts rows">
-          <div class="fact"><b class="num">2.4M+</b><span>marketplace sales cleaned, matched and modelled</span></div>
-          <div class="fact"><b class="num">14.3%</b><span>typical pricing error per sale, down from 16.6%, tested on later sales the model hadn't seen</span></div>
-          <div class="fact"><b class="num">~270,000</b><span>sales records recovered after earlier processing had thrown them away</span></div>
+          <div class="fact"><b class="num">1,067,371</b><span>order lines cleaned and reconciled for the public sample check above</span></div>
+          <div class="fact"><b class="num">548,230</b><span>car auction sales priced in a public test, learning from earlier sales and pricing later ones blind</span></div>
+          <div class="fact"><b class="num">79.6%</b><span>of real prices landed inside the price ranges in that test, against an 80% target</span></div>
         </div>
         <p class="also">Also by me: an <b>Arabic handwriting reader</b>, 92.1% accurate on test images it had never seen. <a href="https://arabicocr.streamlit.app" target="_blank" rel="noopener">Try the demo</a> · <a href="https://github.com/jaafarelm/Arabic-OCR" target="_blank" rel="noopener">Read the code</a></p>
         <div class="motto-block">
@@ -359,7 +383,7 @@ footer .ar { font-family: var(--f-arabic); font-size: .9rem; color: var(--brass)
           <p class="why">An old principle from Arabic scholarship that I work by: knowledge only counts once it is put to use. I test every idea on real data before you rely on it, and I'll tell you plainly if something isn't worth the money.</p>
         </div>
       </div>
-      <div class="contact">
+      <div class="contact" id="contact">
         <p class="eyebrow" style="color:var(--hero-brass)">Ask about a profit check</p>
         <h2>Which of your products really make money?</h2>
         <p>Email me where you sell, the column headers of one export, and roughly how many orders a year you handle. You'll have a reply within one working day.</p>

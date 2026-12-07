@@ -248,7 +248,7 @@ a.inline { color: var(--data); }
 .facts.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .fit-title { margin-top: 2.75rem; margin-bottom: 1rem; }
 .fitrows { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--card); }
-.fitrow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1.2fr); gap: 1.25rem; padding: 1rem 1.25rem; border-top: 1px solid var(--line); font-size: .93rem; }
+.fitrow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr); gap: 1.25rem; padding: 1rem 1.25rem; border-top: 1px solid var(--line); font-size: .93rem; }
 .fitrow:first-child { border-top: 0; }
 .fitrow b { font-weight: 600; }
 .fitrow span { color: var(--muted); }
@@ -259,14 +259,38 @@ a.inline { color: var(--data); }
   .fithead { display: none; }
 }
 
+
+/* Top menu: stays visible while scrolling */
+html { scroll-behavior: smooth; }
+.topnav { position: sticky; top: 0; z-index: 50; background: var(--hero-bg); border-bottom: 1px solid rgba(255, 255, 255, .08); }
+.topnav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .7rem; }
+.topnav .brand { color: var(--hero-fg); text-decoration: none; font-family: var(--f-display); font-weight: 600; font-size: 1.15rem; white-space: nowrap; }
+.topnav .links { display: flex; gap: 1.25rem; overflow-x: auto; scrollbar-width: none; }
+.topnav .links::-webkit-scrollbar { display: none; }
+.topnav .links a { color: var(--hero-muted); text-decoration: none; font-size: .88rem; white-space: nowrap; padding-block: .25rem; }
+.topnav .links a:hover { color: var(--hero-fg); }
+.topnav .links .nav-cta { color: var(--hero-brass); font-weight: 600; }
+section[id], .contact[id], header[id] { scroll-margin-top: 4rem; }
+@media (max-width: 560px) {
+  .topnav .brand { display: none; }
+  .topnav .wrap { justify-content: center; }
+  .topnav .links { gap: 1.1rem; }
+}
 </style></head><body>
 
-<header class="hero">
+<nav class="topnav" aria-label="Page sections">
+  <div class="wrap">
+    <a class="brand" href="#top">Jaafar Elmasbahy</a>
+    <div class="links"><a href="#example">Example</a><a href="#evidence">Evidence</a><a href="#prices">Prices</a><a href="#about">About</a><a href="#contact" class="nav-cta">Contact</a></div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
   <div class="wrap">
     <div>
       <p class="eyebrow">Jaafar Elmasbahy · Pricing and valuation</p>
       <h1>Know what it's worth before you buy it</h1>
-      <p class="role">Valuation and buying decision support for dealers and resellers of used goods</p>
+      <p class="role">Pricing for second-hand stock no price guide covers, tested on your own sales before you use it</p>
       <p class="pitch">Price it too high and it sits on the shelf. Price it too low and the margin is gone.</p>
       <p class="terms">I build a pricing engine from your own past sales. It values every item from what similar items actually sold for, shows how sure it is, and flags the ones a person should check.</p>
       <div class="cta">
@@ -421,7 +445,7 @@ a.inline { color: var(--data); }
       <div class="head">
         <p class="eyebrow">No price guide in your trade?</p>
         <h2>The engine on its own, from sales history alone</h2>
-        <p class="lede">A camera, lens or instrument dealer has no Manheim. The real question for them is whether their own sales history is enough to price stock. In the car test, with no guide price as an input, it nearly was.</p>
+        <p class="lede">A refurbished IT reseller or a used parts business has no Manheim. The real question for them is whether their own sales history is enough to price stock. In the car test, with no guide price as an input, it nearly was.</p>
       </div>
       <div class="facts three">
         <div class="fact"><b class="num">7.1%</b><span>typical gap from the real sale price, on cars sold two to four months after the engine's training data, from sales history alone</span></div>
@@ -430,26 +454,10 @@ a.inline { color: var(--data); }
       </div>
       <h3 class="fit-title">Which service fits your business</h3>
       <div class="fitrows" role="table" aria-label="Which service fits your business">
-        <div class="fitrow fithead" role="row"><span role="columnheader">Your situation</span><span role="columnheader">What I build</span><span role="columnheader">Evidence so far</span></div>
-        <div class="fitrow" role="row"><b role="cell">You already use a price guide</b><span role="cell">The guide price, corrected for each item's condition and details</span><span role="cell">Car test: 5.0% gap against 5.7% for the guide alone</span></div>
-        <div class="fitrow" role="row"><b role="cell">You have sales history but no guide</b><span role="cell">A guide of your own, built from your past sales</span><span role="cell">Car test: 7.1% from sales alone, against 5.7% for a professional guide</span></div>
-        <div class="fitrow" role="row"><b role="cell">You have little sales history</b><span role="cell">Prices from the closest comparable sales, with wide ranges, flags, and a plain view of how much more data would help</span><span role="cell">The free first look tells you which case you are in</span></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="production">
-    <div class="wrap proof">
-      <div class="head" style="margin-bottom:0">
-        <p class="eyebrow">In production</p>
-        <h2>Already running for a real client</h2>
-        <p class="lede">At ALR Advisory I built the data pipeline and the pricing model behind a collectibles valuation product. It gives each item a price range from real marketplace sales and takes in new sales every day, so its prices follow the market.</p>
-      </div>
-      <div class="facts">
-        <div class="fact"><b class="num">2.4M+</b><span>marketplace sales cleaned, matched and modelled</span></div>
-        <div class="fact"><b class="num">14.3%</b><span>typical pricing error per sale, tested on later sales the model hadn't seen</span></div>
-        <div class="fact"><b>Daily</b><span>new sales pulled in automatically, so prices keep up with the market</span></div>
-        <div class="fact"><b>Range</b><span>a low and a high value for each item, not a single guess</span></div>
+        <div class="fitrow fithead" role="row"><span role="columnheader">Your situation</span><span role="columnheader">What I build</span></div>
+        <div class="fitrow" role="row"><b role="cell">You already use a price guide</b><span role="cell">The guide price, corrected for each item's condition and details</span></div>
+        <div class="fitrow" role="row"><b role="cell">You have sales history but no guide</b><span role="cell">A guide of your own, built from your past sales</span></div>
+        <div class="fitrow" role="row"><b role="cell">You have little sales history</b><span role="cell">Prices from the closest comparable sales, with wide ranges, flags, and a plain view of how much more data would help. The free first look tells you which case you are in.</span></div>
       </div>
     </div>
   </section>
@@ -497,7 +505,7 @@ a.inline { color: var(--data); }
     </div>
   </section>
 
-  <section id="contact">
+  <section id="about">
     <div class="wrap about">
       <div>
         <div class="head" style="margin-bottom:1rem">
@@ -511,7 +519,7 @@ a.inline { color: var(--data); }
           <p class="why">An old principle from Arabic scholarship that I work by: knowledge only counts once it is put to use. I'll tell you plainly if your sales history can't support a reliable price.</p>
         </div>
       </div>
-      <div class="contact">
+      <div class="contact" id="contact">
         <p class="eyebrow" style="color:var(--hero-brass)">Ask about a pricing backtest</p>
         <h2>What is your stock really worth?</h2>
         <p>Email me what you sell, the column headers of one sales export, and roughly how many sales a year you make. You'll have a reply within one working day.</p>
