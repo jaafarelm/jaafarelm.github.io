@@ -1,10 +1,10 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui}img{max-width:100%}[hidden]{display:none!important}</style><title>Jaafar Elmasbahy · Profit checks for online sellers</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Profit checks for online sellers: what each product really earns after returns, fees and ad spend, and what to reorder, fix or drop. Fixed prices.">
+<meta name="description" content="Profit checks for online sellers: what each product really earns after returns, fees and ad spend, and which products are candidates to reorder, fix or drop. Fixed prices.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jaafarelm.github.io/">
 <meta property="og:title" content="Jaafar Elmasbahy · Profit checks for online sellers">
-<meta property="og:description" content="What each product really earns after returns, fees and ad spend, and what to reorder, fix or drop. See a worked example on 1,067,371 real order lines.">
+<meta property="og:description" content="What each product really earns after returns, fees and ad spend, and which products are candidates to reorder, fix or drop. See a worked example on 1,067,371 real order lines.">
 <meta property="og:image" content="https://jaafarelm.github.io/assets/profit-check-preview.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -166,6 +166,9 @@ footer .sig { display: inline-flex; gap: .6rem; align-items: baseline; }
 footer .sig b { font-family: var(--f-display); font-size: 1.1rem; font-weight: 600; color: var(--ink); }
 footer .ar { font-family: var(--f-arabic); font-size: .9rem; color: var(--brass); }
 .how-line { margin-top: 1.25rem; color: var(--muted); font-size: .95rem; max-width: 80ch; }
+.hero .fit { color: var(--hero-fg); margin-top: 1rem; max-width: 52ch; font-weight: 500; }
+.worth { max-width: 80ch; padding: .9rem 1.1rem; border-left: 2px solid var(--brass); background: var(--card); font-size: .95rem; color: var(--muted); }
+.worth b { color: var(--ink); font-weight: 600; }
 .how-line b { color: var(--ink); }
 .about .facts { margin-top: 1.5rem; }
 .facts.rows { grid-template-columns: minmax(0, 1fr); }
@@ -207,7 +210,8 @@ footer .ar { font-family: var(--f-arabic); font-size: .9rem; color: var(--brass)
       <p class="eyebrow">Freelance data science · Cheltenham, UK</p>
       <h1>Jaafar Elmasbahy</h1>
       <p class="role">Data scientist helping online sellers see which products really make money</p>
-      <p class="pitch">Send me your Shopify, Amazon or eBay exports. I'll show you what each product earns after returns, fees and ad spend, and what to reorder, fix or drop.</p>
+      <p class="pitch">Send me your Shopify, Amazon or eBay exports. I'll show you what each product earns after returns, fees and ad spend, and which products are candidates to reorder, fix or drop.</p>
+      <p class="fit">Built for online retailers with hundreds of products, several sales channels, or messy returns and marketplace fees.</p>
       <p class="terms">Fixed prices, agreed before any work starts. Half up front, half after we've gone through the results together. Your data is used only for your project.</p>
       <div class="cta">
         <a class="btn btn-primary" href="#contact">Ask about a profit check</a>
@@ -234,7 +238,7 @@ footer .ar { font-family: var(--f-arabic); font-size: .9rem; color: var(--brass)
 <div class="chain" aria-label="What I do">
   <div class="wrap">
     <div class="link"><em>Organise</em><b>Get your numbers straight</b><span>Orders, refunds, fees and postage separated, duplicates removed, and every total checked against your own records.</span></div>
-    <div class="link"><em>Understand</em><b>See what each product earns</b><span>Profit per product after returns, marketplace fees and ad spend, with one clear decision for each: reorder, fix, watch or review.</span></div>
+    <div class="link"><em>Understand</em><b>See what each product earns</b><span>Profit per product after returns, marketplace fees and ad spend, with one suggested action for each (reorder, fix, watch or review) to check against your stock and suppliers.</span></div>
     <div class="link"><em>Automate</em><b>Keep it up to date</b><span>The same check rebuilt from your latest sales every week and sent to your inbox. No new software to learn.</span></div>
   </div>
 </div>
@@ -269,6 +273,7 @@ footer .ar { font-family: var(--f-arabic); font-size: .9rem; color: var(--brass)
               <li><span><b>The best earner is falling.</b> Regency Cakestand 3 Tier earns the most profit, but its sales are down 46% on the same months last year. Worth finding out why before reordering.</span></li>
               <li><span><b>Half the range earns 3.7% of the profit</b> but creates 10.6% of the order lines to pick, pack and check.</span></li>
             </ol>
+            <p class="note">Findings 1 and 2, and the 46% fall in finding 3, need no cost assumptions. Which product earns the most profit, and finding 4, use an assumed cost of goods of 50% of sales, because the public data has no cost prices; with your real cost prices they become exact.</p>
           </div>
           <div class="report-links">
             <a class="btn btn-solid" href="assets/profit-check-sample.pdf" target="_blank" rel="noopener">Open the report (PDF)</a>
@@ -284,13 +289,14 @@ footer .ar { font-family: var(--f-arabic); font-size: .9rem; color: var(--brass)
       <div class="head">
         <p class="eyebrow">Services and prices</p>
         <h2>Start with one check, at a fixed price</h2>
-        <p class="lede">Before you pay anything, I look at the column headers of your exports for free and tell you what the check can answer and when you'll have it.</p>
+        <p class="lede">Before you pay anything, send me the column headers of your exports, roughly how many orders they hold and the dates they cover. I'll tell you for free whether a check is worth doing, what it can answer and when you'll have it.</p>
+        <p class="worth"><b>What a check can be worth, as an illustration:</b> for a retailer with £500,000 a year in sales, finding avoidable costs worth 1% of sales is £5,000 a year, more than ten times the price of a check. That is an illustration, not a promise: your own numbers decide.</p>
       </div>
       <div class="offers">
         <article class="offer main">
           <h3>Profit check</h3>
           <p class="price num">£450</p>
-          <p>What each product really earns after returns, fees and ad spend, and what to reorder, fix or drop.</p>
+          <p>What each product really earns after returns, fees and ad spend, and which products are candidates to reorder, fix or drop.</p>
           <ul>
             <li>Up to 12 months of order, refund and fee exports from Shopify, Amazon, eBay or a spreadsheet</li>
             <li>The one-page check shown above, built on your real costs</li>
@@ -328,7 +334,7 @@ footer .ar { font-family: var(--f-arabic); font-size: .9rem; color: var(--brass)
         <span><b>Bigger projects:</b> automated data pipelines, pricing and valuation models and forecasting, deployed as tools your team can use.</span>
         <a href="#contact">Quoted after a short call</a>
       </div>
-      <p class="how-line"><b>How it works:</b> send the column headers of your order, refund and fee exports, with no customer details. Within one working day I confirm what the check can answer and the delivery date. Pay half to start; we go through the results together on a call before you pay the rest. The price agreed is the price you pay, with one round of changes included.</p>
+      <p class="how-line"><b>How it works:</b> send the column headers of your order, refund and fee exports, roughly how many orders they hold and the dates they cover, with no customer details. Within one working day I tell you whether a check is worth doing, what it can answer and the delivery date. Pay half to start; we go through the results together on a call before you pay the rest. The price agreed is the price you pay, with one round of changes included.</p>
       <p class="how-line"><b>Quality check:</b> every report is reviewed before delivery by Lee Rushton, an experienced data quality assurer.</p>
     </div>
   </section>
@@ -356,7 +362,7 @@ footer .ar { font-family: var(--f-arabic); font-size: .9rem; color: var(--brass)
       <div class="contact">
         <p class="eyebrow" style="color:var(--hero-brass)">Ask about a profit check</p>
         <h2>Which of your products really make money?</h2>
-        <p>Email me where you sell and the column headers of one export. You'll have a reply within one working day.</p>
+        <p>Email me where you sell, the column headers of one export, and roughly how many orders a year you handle. You'll have a reply within one working day.</p>
         <p>I only need product and order data, never customer names or addresses. Your data is used only for your project and deleted when the work ends. I'm happy to sign a confidentiality agreement.</p>
         <div class="email">
           <code id="email-address">jaafarelmasbahy@gmail.com</code>

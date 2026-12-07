@@ -217,6 +217,48 @@ footer .ar { font-family: var(--f-arabic); font-size: .9rem; color: var(--brass)
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 a.inline { color: var(--data); }
 @media (max-width: 860px) { .offers.two { grid-template-columns: minmax(0, 1fr); } }
+
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: clamp(1.25rem, 3vw, 1.75rem); display: grid; gap: 1rem; align-content: start; min-width: 0; }
+.card-top { display: flex; flex-wrap: wrap; gap: .5rem 1rem; justify-content: space-between; align-items: baseline; }
+.card h3 { font-size: 1.45rem; }
+.badge { font-size: .75rem; font-weight: 600; border-radius: 999px; padding: .2rem .7rem; white-space: nowrap; border: 1px solid; }
+.badge.ok { color: var(--data); border-color: var(--data); }
+.badge.flag { color: var(--brass); border-color: var(--brass); }
+.meta { font-size: .88rem; color: var(--muted); }
+.vals { margin: 0; display: grid; gap: .1rem; border-top: 1px solid var(--line); }
+.vals div { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; padding: .55rem 0; border-bottom: 1px solid var(--line); }
+.vals dt { font-size: .9rem; color: var(--muted); }
+.vals dd { margin: 0; font-weight: 600; text-align: right; }
+.vals .main-val dd { font-family: var(--f-display); font-size: 1.75rem; line-height: 1; color: var(--data); }
+.decision { background: var(--paper); border-left: 2px solid var(--brass); padding: .8rem 1rem; font-size: .9rem; }
+.decision .label { margin-bottom: .3rem; }
+.outcome { font-size: .9rem; color: var(--muted); }
+.outcome b { color: var(--ink); font-weight: 600; }
+.bands { margin-top: 1.25rem; border: 1px solid var(--line); border-radius: 10px; background: var(--card); overflow: hidden; }
+.band { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; padding: .7rem 1.25rem; border-top: 1px solid var(--line); font-size: .9rem; }
+.band:first-child { border-top: 0; }
+.band b { font-weight: 600; }
+.band span { color: var(--muted); }
+@media (max-width: 860px) {
+  .cards { grid-template-columns: minmax(0, 1fr); }
+  .band { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .band b { grid-column: 1 / -1; }
+}
+.facts.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.fit-title { margin-top: 2.75rem; margin-bottom: 1rem; }
+.fitrows { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--card); }
+.fitrow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1.2fr); gap: 1.25rem; padding: 1rem 1.25rem; border-top: 1px solid var(--line); font-size: .93rem; }
+.fitrow:first-child { border-top: 0; }
+.fitrow b { font-weight: 600; }
+.fitrow span { color: var(--muted); }
+.fithead span { font-size: .75rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+@media (max-width: 860px) {
+  .facts.three { grid-template-columns: minmax(0, 1fr); }
+  .fitrow { grid-template-columns: minmax(0, 1fr); gap: .3rem; }
+  .fithead { display: none; }
+}
+
 </style></head><body>
 
 <header class="hero">
@@ -224,7 +266,7 @@ a.inline { color: var(--data); }
     <div>
       <p class="eyebrow">Jaafar Elmasbahy · Pricing and valuation</p>
       <h1>Know what it's worth before you buy it</h1>
-      <p class="role">Pricing engines for dealers and resellers of used goods</p>
+      <p class="role">Valuation and buying decision support for dealers and resellers of used goods</p>
       <p class="pitch">Price it too high and it sits on the shelf. Price it too low and the margin is gone.</p>
       <p class="terms">I build a pricing engine from your own past sales. It values every item from what similar items actually sold for, shows how sure it is, and flags the ones a person should check.</p>
       <div class="cta">
@@ -258,12 +300,66 @@ a.inline { color: var(--data); }
 </div>
 
 <main>
+  <section id="example">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">What your team would see</p>
+        <h2>Two real cars, priced the way the engine would price them</h2>
+        <p class="lede">Every item gets an estimate, a likely range and a confidence level. Confident prices can go straight into a buying decision. Flagged ones go to a person first.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="card-top">
+            <h3>2013 Hyundai Elantra GLS</h3>
+            <span class="badge ok">High confidence</span>
+          </div>
+          <p class="meta">Saloon · condition 3.5 of 5 · 15,805 miles · Texas · sold May 2015</p>
+          <dl class="vals">
+            <div><dt>Guide price</dt><dd class="num">$11,700</dd></div>
+            <div class="main-val"><dt>Engine estimate</dt><dd class="num">$11,625</dd></div>
+            <div><dt>Likely range</dt><dd class="num">$10,822 to $12,485</dd></div>
+            <div><dt>Past sales of this model and year</dt><dd class="num">1,961</dd></div>
+          </dl>
+          <div class="decision">
+            <p class="label">Example trade-in offer</p>
+            <p><span class="num">$10,822</span> cautious resale value (bottom of the range), less <span class="num">$350</span> fees and transport, less a <span class="num">10%</span> margin: offer up to <b class="num">$9,390</b>.</p>
+          </div>
+          <p class="outcome"><b>It sold for <span class="num">$11,900</span>,</b> inside the range. The estimate was 2.3% away; the guide price, 1.7%. For common cars in fair condition, both are close, and the range tells you how much room you have.</p>
+        </article>
+        <article class="card">
+          <div class="card-top">
+            <h3>2009 Saturn Outlook XE</h3>
+            <span class="badge flag">Low confidence: check by hand</span>
+          </div>
+          <p class="meta">SUV · condition 1.9 of 5 · 105,650 miles · Missouri · sold June 2015</p>
+          <dl class="vals">
+            <div><dt>Guide price</dt><dd class="num">$8,150</dd></div>
+            <div class="main-val"><dt>Engine estimate</dt><dd class="num">$5,763</dd></div>
+            <div><dt>Likely range</dt><dd class="num">$5,642 to $8,276</dd></div>
+            <div><dt>Past sales of this model and year</dt><dd class="num">36</dd></div>
+          </dl>
+          <div class="decision">
+            <p class="label">Flagged: inspect before you buy</p>
+            <p>If you still buy it: <span class="num">$5,642</span> cautious resale value, less <span class="num">$350</span>, less a <span class="num">10%</span> margin: offer up to <b class="num">$4,730</b>.</p>
+          </div>
+          <p class="outcome"><b>It sold for <span class="num">$7,000</span>,</b> inside the wide range. The guide was 16% too high and the engine's estimate 18% too low. Neither single number was safe to rely on, and the flag is what told you so.</p>
+        </article>
+      </div>
+      <div class="bands" role="table" aria-label="How the confidence levels performed in the test">
+        <div class="band" role="row"><b role="cell">High confidence</b><span role="cell"><span class="num">54%</span> of cars</span><span role="cell">typical gap <span class="num">3.3%</span></span></div>
+        <div class="band" role="row"><b role="cell">Moderate</b><span role="cell"><span class="num">29%</span> of cars</span><span role="cell">typical gap <span class="num">6.5%</span></span></div>
+        <div class="band" role="row"><b role="cell">Low: check by hand</b><span role="cell"><span class="num">18%</span> of cars</span><span role="cell">typical gap <span class="num">17.7%</span></span></div>
+      </div>
+      <p class="note">Two real cars from the May to July test, picked by a fixed rule rather than by hand: in each confidence level, the car whose error was closest to the typical error (the first from the most-sold model and year, so it is easy to recognise). The range is built to hold the real price 8 times in 10; across all 150,548 test cars it held 79.6%. Fees and margin are examples; yours replace them.</p>
+    </div>
+  </section>
+
   <section id="evidence">
     <div class="wrap">
       <div class="head">
         <p class="eyebrow">The evidence</p>
-        <h2>Tested against the car trade's own price guide</h2>
-        <p class="lede">In the US car trade, dealers check a published price guide before they bid at auction; the best known is Manheim's. I tested whether my engine could beat it on 548,230 real auction sales. It learned from sales up to March, then priced the May to July sales without seeing what they sold for.</p>
+        <h2>Tested against the car trade's price guide</h2>
+        <p class="lede">The US car trade's standard wholesale price guide is Manheim's MMR, built from millions of auction sales. In 2015, when these sales took place, it did not yet adjust for a car's condition; Manheim added that in 2017. So the test is whether my engine could improve on the guide as it was at the time. The engine learned from 396,277 sales up to March, then priced 150,548 sales from May to July without seeing what they sold for.</p>
       </div>
 
       <div class="report">
@@ -304,19 +400,40 @@ a.inline { color: var(--data); }
               <div class="cbar" role="cell"><span class="track"><span class="fill guide" style="width:12.8%"></span></span><span class="v num">3.8%</span><span class="sr">guide price alone</span></div>
             </div>
           </div>
-          <p class="note">Data: Vehicle Sales Data on Kaggle (MIT licence), 548,230 US wholesale auction sales after cleaning, December 2014 to July 2015, prices in US dollars. "On a typical car" means the median gap between the estimate and the sale price; tested on 150,548 May to July sales. The guide price in this data carries no condition adjustment; Manheim offers one to its subscribers.</p>
+          <p class="note">Data: Vehicle Sales Data on Kaggle (MIT licence), 548,230 US wholesale auction sales after cleaning, December 2014 to July 2015, prices in US dollars. "On a typical car" means the median gap between the estimate and the sale price; tested on 150,548 May to July sales. The comparison is with the guide price recorded at the time of each sale. Manheim added condition adjustments in 2017, so today's guide would likely close part of the gap on rough cars.</p>
         </div>
         <div class="side">
           <div>
             <p class="label">What the test found</p>
             <ol class="findings">
               <li><span><b>Rough cars are where the guide goes wrong.</b> For cars graded 1 to 2, the guide price was $1,674 away from the sale price on average. Corrected by the engine, which reads the condition grade, the gap fell to $938.</span></li>
-              <li><span><b>Without any guide price, it comes close.</b> From sales history alone it priced cars sold two to four months later within 7.1% on a typical car, against 5.7% for the guide. Learning from recent sales, it matched the guide.</span></li>
-              <li><span><b>It says when it can't be sure.</b> Two old cars that look identical on paper can sell 50% apart, for reasons no record holds, such as whether it starts. Those get a wide range and a flag, not a confident number.</span></li>
+              <li><span><b>It says when it can't be sure.</b> Two old cars that look identical on paper can sell 50% apart, for reasons no record holds, such as whether it starts. Those get a wide range and a flag, not a confident number. Across the test, 8 in 10 real prices landed inside the engine's range.</span></li>
               <li><span><b>Tested the way it would be used.</b> Every price was made before the sale it was checked against. Mixing old and new sales in the test would have flattered it by almost a point.</span></li>
             </ol>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="no-guide">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">No price guide in your trade?</p>
+        <h2>The engine on its own, from sales history alone</h2>
+        <p class="lede">A camera, lens or instrument dealer has no Manheim. The real question for them is whether their own sales history is enough to price stock. In the car test, with no guide price as an input, it nearly was.</p>
+      </div>
+      <div class="facts three">
+        <div class="fact"><b class="num">7.1%</b><span>typical gap from the real sale price, on cars sold two to four months after the engine's training data, from sales history alone</span></div>
+        <div class="fact"><b class="num">5.7%</b><span>the professional guide on the same cars, built by Manheim from millions of auction sales</span></div>
+        <div class="fact"><b>Level</b><span>on the month straight after its training data: 6.28% against 6.35% for the guide</span></div>
+      </div>
+      <h3 class="fit-title">Which service fits your business</h3>
+      <div class="fitrows" role="table" aria-label="Which service fits your business">
+        <div class="fitrow fithead" role="row"><span role="columnheader">Your situation</span><span role="columnheader">What I build</span><span role="columnheader">Evidence so far</span></div>
+        <div class="fitrow" role="row"><b role="cell">You already use a price guide</b><span role="cell">The guide price, corrected for each item's condition and details</span><span role="cell">Car test: 5.0% gap against 5.7% for the guide alone</span></div>
+        <div class="fitrow" role="row"><b role="cell">You have sales history but no guide</b><span role="cell">A guide of your own, built from your past sales</span><span role="cell">Car test: 7.1% from sales alone, against 5.7% for a professional guide</span></div>
+        <div class="fitrow" role="row"><b role="cell">You have little sales history</b><span role="cell">Prices from the closest comparable sales, with wide ranges, flags, and a plain view of how much more data would help</span><span role="cell">The free first look tells you which case you are in</span></div>
       </div>
     </div>
   </section>
@@ -326,7 +443,7 @@ a.inline { color: var(--data); }
       <div class="head" style="margin-bottom:0">
         <p class="eyebrow">In production</p>
         <h2>Already running for a real client</h2>
-        <p class="lede">At ALR Advisory I built the data pipeline and pricing model behind a collectibles valuation product. It gives each item a price range from real marketplace sales and takes in new sales every day, so its prices follow the market.</p>
+        <p class="lede">At ALR Advisory I built the data pipeline and the pricing model behind a collectibles valuation product. It gives each item a price range from real marketplace sales and takes in new sales every day, so its prices follow the market.</p>
       </div>
       <div class="facts">
         <div class="fact"><b class="num">2.4M+</b><span>marketplace sales cleaned, matched and modelled</span></div>
@@ -342,7 +459,7 @@ a.inline { color: var(--data); }
       <div class="head">
         <p class="eyebrow">Start small</p>
         <h2>Start with a backtest on your own sales</h2>
-        <p class="lede">You see how well the engine prices your stock before you commit to anything. Before you pay, I look at the column headers of your sales export for free and tell you what the backtest can answer.</p>
+        <p class="lede">You see how well the engine prices your stock before you commit to anything. First, send me the column headers of your sales export, roughly how many sales it holds and the dates they cover. I'll tell you for free whether you have enough history for a backtest to be worth doing.</p>
       </div>
       <div class="offers two">
         <article class="offer main">
@@ -372,7 +489,7 @@ a.inline { color: var(--data); }
         </article>
       </div>
       <ol class="steps" style="margin-top:2.5rem">
-        <li><b>Send your column headers</b><span>Item description, condition, date sold and price. No customer details.</span></li>
+        <li><b>Free first look</b><span>Send your column headers and roughly how many sales you have. I reply within a working day with whether a backtest is worth doing.</span></li>
         <li><b>Backtest</b><span>The engine learns from your older sales and prices the recent ones blind.</span></li>
         <li><b>Walkthrough</b><span>We compare its prices with yours on a call.</span></li>
         <li><b>Decide</b><span>If it prices better than you do today, we set it up on new stock.</span></li>
@@ -397,7 +514,7 @@ a.inline { color: var(--data); }
       <div class="contact">
         <p class="eyebrow" style="color:var(--hero-brass)">Ask about a pricing backtest</p>
         <h2>What is your stock really worth?</h2>
-        <p>Email me what you sell and the column headers of one sales export. You'll have a reply within one working day.</p>
+        <p>Email me what you sell, the column headers of one sales export, and roughly how many sales a year you make. You'll have a reply within one working day.</p>
         <p>I only need item and sale data, never customer names or addresses. Your data is used only for your project and deleted when the work ends. I'm happy to sign a confidentiality agreement.</p>
         <div class="email">
           <code id="email-address">jaafarelmasbahy@gmail.com</code>
